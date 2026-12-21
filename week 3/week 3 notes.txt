@@ -1,0 +1,4 @@
+This seminar showed that password security is layered, and that no single measure is enough. A strength meter scoring length, character variety and entropy catches weak passwords like "Pass123", but it can't spot dictionary words or keyboard patterns like "asdfghjkl". Fast hashes (MD5, SHA-256) are the wrong tool for passwords because they allow billions of guesses per second, while bcrypt is deliberately slow and stores its salt and cost factor in the hash. Salting defeats rainbow tables, a pepper adds a secret the database thief doesn't have, and TOTP adds a second factor that beats SMS because it can't be SIM-swapped.
+
+I wrote this code myself because the sheet only described it. I used bcrypt for the final system because it handles salting automatically. I kept the brute-force demo to MD5 and SHA-256 only, since the point is that bcrypt is too slow to attack that way.
+
